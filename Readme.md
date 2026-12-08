@@ -21,18 +21,19 @@ A recipe consists of a combination ingredients and their respective quantity, a 
 
 ## Commands
 This app contains multiple commands used for refreshing item information, images, prices and price history.
+Item data is loaded from the [oldschool wiki](https://oldschool.runescape.wiki/)
 
 ```shell
-## Downloads images for each item from [oldschool wiki](https://oldschool.runescape.wiki/)
+# Downloads images for each item
 bin/console app:update:images
 
-## Adds and updates item data (id, name and description) from [oldschool wiki](https://oldschool.runescape.wiki/)
+# Adds and updates item data (id, name and description)  
 bin/console app:update:items
 
-## Fetches a 7-day price history from [oldschool wiki](https://oldschool.runescape.wiki/) for any item used in a recipe, used for calculating volume and price fluctuation warnings
+# Fetches a 7-day price history for any item used in a recipe, used for calculating volume and price fluctuation warnings
 bin/console app:update:history
 
-# Fetches price data for all items from [oldschool wiki](https://oldschool.runescape.wiki/) and stores those used in any recipes
+# Fetches price data for all items and stores those used in any recipes
 bin/console app:update:prices
 ```
 
