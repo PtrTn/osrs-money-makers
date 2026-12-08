@@ -23,7 +23,7 @@ use Symfony\Contracts\HttpClient\HttpClientInterface;
 )]
 class UpdateImagesCommand extends Command
 {
-    private const IMAGE_BASE_URL = 'https://secure.runescape.com/m=itemdb_oldschool/1711365526242_obj_sprite.gif?id=';
+    private const ITEM_DETAIL_URL = 'https://secure.runescape.com/m=itemdb_oldschool/api/catalogue/detail.json?item=23345';
     private const IMAGE_PATH = 'public' . DIRECTORY_SEPARATOR . 'images' . DIRECTORY_SEPARATOR . 'items';
 
     private string $projectRoot;
@@ -51,6 +51,12 @@ class UpdateImagesCommand extends Command
         $refresh = $input->getOption('refresh');
         $io = new SymfonyStyle($input, $output);
 
+        // Fetch a sample item to extract the current RuneScape image cache identifier
+        $sampleItemJson = $this->httpClient->request('GET', self::ITEM_DETAIL_URL)->getContent();
+        $sampleItemData = json_decode($sampleItemJson, associative: true, flags: JSON_THROW_ON_ERROR);
+        $sampleIconUrlWithCacheId = $sampleItemData['item']['icon'];
+        $imageBaseUrlWithCacheId = substr($sampleIconUrlWithCacheId, 0, strpos($sampleIconUrlWithCacheId, '?')) . '?id=';
+
         $io->info('Fetching item data from database');
         $itemsFromDatabase = $this->itemRepository->findAllAsCollection();
         $itemIds = $itemsFromDatabase->map(fn (Item $item) =>  $item->getGameId());
@@ -73,7 +79,7 @@ class UpdateImagesCommand extends Command
 
                 $responses[] = $this->httpClient->request(
                     'GET',
-                    self::IMAGE_BASE_URL . $itemId,
+                    $imageBaseUrlWithCacheId . $itemId,
                     ['user_data' => $itemId, 'extra' => ['trace_content' => false]]
                 );
             }
