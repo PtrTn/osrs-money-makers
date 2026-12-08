@@ -85,6 +85,8 @@ class UpdateImagesCommand extends Command
             }
             foreach ($responses as $response) {
                 $itemId = $response->getInfo('user_data');
+                $destination = join(DIRECTORY_SEPARATOR, [$this->projectRoot, self::IMAGE_PATH, $itemId . '.gif']);
+
                 try {
                     if ($response->getStatusCode() === 429) {
                         $io->error('Reached api limit, aborting');
@@ -95,16 +97,16 @@ class UpdateImagesCommand extends Command
                         $failures++;
                         continue;
                     }
+                    $isUpdate = $this->filesystem->exists($destination);
                     $stream = $response->toStream();
-                    $destination = join(DIRECTORY_SEPARATOR, [$this->projectRoot, self::IMAGE_PATH, $itemId . '.gif']);
                     $this->filesystem->dumpFile($destination, $stream);
-                } catch(Exception | ExceptionInterface $exception) {
+                } catch (Exception | ExceptionInterface $exception) {
                     $this->logger->warning('Unable to save image contents to file', ['itemId' => $itemId, 'exception' => $exception]);
                     $failures++;
                     continue;
                 }
 
-                $this->filesystem->exists($destination) ? $updates++ : $additions++;
+                $isUpdate ? $updates++ : $additions++;
                 $progressBar->advance();
             }
         }
