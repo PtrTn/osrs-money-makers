@@ -20,5 +20,13 @@ services:
             - '../src/Entity/'
             - '../src/Kernel.php'
 
+    app.untraced_http_client:
+        class: Symfony\Contracts\HttpClient\HttpClientInterface
+        factory: [ 'Symfony\Component\HttpClient\HttpClient', 'create' ]
+        arguments:
+            $defaultOptions:
+                headers:
+                    User-Agent: 'OSRS Recipes - @tetterpon'
+
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones

@@ -29,6 +29,7 @@ class UpdateImagesCommand extends Command
     private string $projectRoot;
 
     public function __construct(
+        #[Autowire(service: 'app.untraced_http_client')]
         private HttpClientInterface $httpClient,
         private ItemRepository      $itemRepository,
         private LoggerInterface     $logger,
