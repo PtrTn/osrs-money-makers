@@ -1,7 +1,10 @@
 # About
 Calculates profit margins for [Oldschool Runescape](https://oldschool.runescape.com/) money makers that can be configured in a CMS back-end
 
-## Example overview for money makers
+# How to use
+This tool has two sides; the first for quickly checking profit margins on configured recipes and the second for setting up new recipes.
+
+## Overview
 The overview screen shows all configured recipes and their calculated profit per hour.
 These are sorted by most to least profit and have special markers indicating high-fluctuation or low trade volume warnings.
 
